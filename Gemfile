@@ -20,6 +20,9 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 
+# Database-backed Active Job backend
+gem "solid_queue", ">= 1.7"
+
 # JSON serialization
 gem "alba"
 
