@@ -19,6 +19,15 @@ Things you may want to cover:
 
 * Services (job queues, cache servers, search engines, etc.)
 
+  Background jobs use Solid Queue, stored in the primary database. In
+  development, run the worker in a second terminal next to `bin/dev`:
+
+  ```bash
+  bin/jobs
+  ```
+
+  Without it, jobs are enqueued but never run.
+
 * Deployment instructions
 
 * ...
