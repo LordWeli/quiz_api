@@ -1,0 +1,9 @@
+Hello, <%= @user.name %>!
+
+You finished the quiz "<%= @quiz.title %>".
+
+Score: <%= @attempt.correct_count %>/<%= @attempt.total_questions %> (<%= @attempt.percentage %>%)
+<%= @attempt.performance_message %>
+
+Completed at: <%= @attempt.finished_at.utc.strftime("%Y-%m-%d %H:%M:%S UTC") %>
+Sent to: <%= @user.email %>

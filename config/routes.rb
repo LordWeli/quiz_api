@@ -7,4 +7,19 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  resources :users, only: :create do
+    member do
+      get :attempts
+      get :stats
+    end
+  end
+
+  resources :quizzes, only: %i[index show create] do
+    resources :attempts, only: :create
+  end
+
+  resources :attempts, only: :show do
+    post :submit, on: :member
+  end
 end

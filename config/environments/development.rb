@@ -30,7 +30,10 @@ Rails.application.configure do
   config.active_storage.service = :local
 
   # Don't care if the mailer can't send.
-  config.action_mailer.raise_delivery_errors = false
+  config.action_mailer.raise_delivery_errors = true
+
+  # Only writes e-mails to the log. Delivery errors must be raised, or a failed e-mail would count as sent.
+  config.action_mailer.delivery_method = :mock
 
   # Make template changes take effect immediately.
   config.action_mailer.perform_caching = false
